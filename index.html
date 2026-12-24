@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>KINLU | AVIATION simulator</title>
+<meta name="claude:search" content="KINLU | AVIATION, a concept simulator by Nyrix for airline communications teams. Passenger reports arrive on a rotating route globe, link into a 3D evidence network with a connection finder, and flow into refund dossiers, a trained forecast of which flights may flare up next, a passenger-by-passenger delay simulator, cases with approvals, and a pilot planner. White and violet, with a guided demo and an assistant, Ayla. Sample data.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#F7F6FC;--panel:#fff;--p2:#EFECFB;--ink:#15132B;--mute:#5A5674;--line:rgba(21,19,43,.15);--g:#6B4FD8;--deep:#1B1440;--gold:#A78BFA;--gt:#4B32B8;--r:#8A3548}
+*{box-sizing:border-box;min-width:0}body{min-height:100vh}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Plus Jakarta Sans',Arial,sans-serif;overflow-x:clip}
+h1{font-size:clamp(27px,3.1vw,40px);line-height:1.08;letter-spacing:-.025em;margin:0 0 8px;font-weight:700;text-wrap:balance}
+h2{font-size:18px;line-height:1.25;margin:0 0 10px;font-weight:600}h3{font-size:15px;margin:0 0 6px;font-weight:600}p{margin:0}
+.sub{color:var(--mute);max-width:68ch;margin-bottom:20px}.s,small{font-size:14px;color:var(--mute)}
+button,select{font:500 15px 'Plus Jakarta Sans',Arial,sans-serif;min-height:44px;padding:0 15px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}select{padding:0 10px;max-width:100%}
+button.pri{background:var(--g);border-color:var(--g);color:#fff}button.gold{background:var(--gold);border-color:var(--gold);color:#1B1440;font-weight:600}button:disabled{opacity:.45;cursor:default}
+button.on{background:var(--ink);color:#fff;border-color:var(--ink)}.lk{border:0;background:none;padding:0;color:var(--g);text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.view{display:none}.view.on{display:block}.pad{max-width:1440px;margin:0 auto;padding:24px max(16px,2vw) 60px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.two{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:16px;align-items:start}@media(max-width:980px){.two{grid-template-columns:minmax(0,1fr)}}
+.tag{display:inline-flex;align-items:center;gap:7px;font-size:14px;background:var(--p2);border-radius:14px;padding:3px 11px}.tag i,.dot{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
+[hidden]{display:none!important}canvas,svg{display:block}svg text{font-family:'Plus Jakarta Sans',Arial}[lang=ur]{font-family:'Noto Nastaliq Urdu',serif;line-height:2.2;direction:rtl;text-align:right}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:9px max(16px,2vw);display:flex;gap:8px 16px;align-items:center}
+.logo{font-weight:700;font-size:22px;letter-spacing:-.03em}.logo b{color:var(--gt)}.prod small{font-weight:500;font-size:13px}.prod{font-weight:600;border-left:1px solid var(--line);padding-left:14px;line-height:1.15;font-size:15px}
+nav{display:flex;gap:2px;overflow-x:auto;flex:1;scrollbar-width:none}nav a{flex:none;padding:10px 8px;border-radius:8px;color:var(--mute);text-decoration:none;font-weight:500;font-size:14px}nav a.on{background:var(--g);color:#fff}
+.syn{font-size:13px;font-weight:600;color:var(--gt);background:#ECE7FC;padding:5px 10px;border-radius:6px;white-space:nowrap}
+@media(max-width:1240px){header{flex-wrap:wrap;position:static}nav{order:5;flex-basis:100%}.syn{margin-left:auto}}@media(max-width:620px){.logo{display:none}.prod{border:0;padding:0;flex:1}.syn{order:6;margin:0}}
+#clk{background:var(--deep);color:#F1EEFF;padding:7px max(16px,2vw);display:flex;gap:14px;align-items:center}#clk[hidden]{display:none}#clk button{background:none;color:#fff;border-color:rgba(255,255,255,.35);min-width:84px}#clk b{white-space:nowrap;min-width:112px;font-variant-numeric:tabular-nums}
+#scr{position:relative;flex:1;height:44px}#scr canvas{position:absolute;inset:0;width:100%;height:100%}#scr input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}#scr:focus-within{outline:2px solid var(--gold);border-radius:6px}#ct{font-size:14px;white-space:nowrap}@media(max-width:700px){#ct{display:none}#clk{gap:9px}#clk b{min-width:0;font-size:14px}}
+</style>
+<header><div class="logo">nyrix<b>.</b></div><div class="prod">KINLU | AVIATION<br><small>Passenger intelligence</small></div><nav id="nav" aria-label="Screens"></nav><span class="syn">Simulator, sample data</span><button id="ask">Ask Ayla</button><button class="pri" id="start">Start demo</button></header>
+<style>#dbar{background:#DDD4FB;color:#1B1440;padding:10px max(16px,2vw);display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;position:sticky;top:62px;z-index:19}#dbar>div:first-child{flex:1 1 360px}#dbar b{font-size:18px;margin:0 10px 0 8px}#dbar small{color:#4B32B8}#dbar button{border-color:rgba(27,20,64,.35)}@media(max-width:1240px){#dbar{top:0}}@media(max-width:700px){#dbar b{display:block;margin:0}}</style>
+<div id="dbar" hidden><div aria-live="polite"><small id="dn"></small><b id="dt"></b><span id="dd"></span></div><div class="row"><button id="de">End</button><button id="dbk">Back</button><button class="pri" id="dnx">Next</button></div></div>
+<div id="clk"><button id="play">Play</button><b id="cl"></b><div id="scr"><canvas></canvas><input type="range" id="tm" min="0" max="48" step="0.1" aria-label="Time across the 48 sample hours"></div><span id="ct"></span></div>
+<main>
+<style>
+#v-live{background:var(--deep);color:#F1EEFF;position:relative;overflow:hidden}#v-live .s,#v-live small{color:#B9B0E4}
+#globe{width:100%;height:calc(100vh - 124px);min-height:660px;touch-action:pan-y;cursor:grab}
+.lt{position:absolute;left:max(16px,2vw);top:24px;width:min(370px,30vw)}.rt{position:absolute;right:max(16px,2vw);top:24px;width:min(340px,27vw)}
+.lt h1{color:#fff;margin-bottom:14px}#feed{display:grid;gap:0;margin-top:14px}#feed button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;padding:11px 0;border-top:1px solid rgba(255,255,255,.17);font-size:15px;line-height:1.4;animation:in .45s}#feed button:focus-visible{outline:3px solid var(--gold)}#feed button:hover{color:var(--gold)}#feed small{display:flex;gap:8px;align-items:center;font-size:13px}@keyframes in{from{opacity:0;transform:translateY(-10px)}}
+.al{background:#F7F6FC;color:var(--ink);border-radius:12px;padding:16px;margin-bottom:12px;animation:in .5s}.al small{color:var(--r)!important;font-weight:600}.al h2{font-size:23px;letter-spacing:-.02em;margin:3px 0 6px}.al .row{margin-top:12px}
+.rl button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) 74px 24px;gap:10px;align-items:center;width:100%;padding:7px 0;font-size:14px}.rl button:hover{color:var(--gold)}.rl button:focus-visible{outline:3px solid var(--gold)}.rl i{height:6px;border-radius:3px;display:block;background:var(--gold)}.rl b{text-align:right}
+@media(max-width:980px){.lt,.rt{position:static;width:auto;padding:20px 16px}#globe{height:420px;min-height:0}#v-live.on{display:flex;flex-direction:column}#v-live canvas{order:1}.rt{order:2}.lt{order:3;padding-bottom:40px}}
+</style>
+<section class="view" id="v-live"><canvas id="globe" role="img" aria-label="Rotating globe. Passenger reports pulse at airports and unserved requests show as dashed gold lines."></canvas>
+<div class="lt"><h1>Hear it while it is still one flight</h1><p class="s">Drag the globe. Select a report to read it.</p><div id="feed" aria-live="off"></div></div>
+<div class="rt"><div id="alert"></div><div class="rl"><h3>Reports by route</h3><div id="rlist"></div><p class="s" style="margin-top:10px">Dashed gold lines are routes people ask for. Every delay, report and flight path here is invented.</p></div></div></section>
+
+<style>
+.rk{display:grid;gap:2px}.rk button{display:grid;grid-template-columns:28px minmax(0,1.3fr) minmax(0,1fr) 30px;gap:12px;align-items:center;text-align:left;border:0;border-radius:8px;min-height:50px;padding:0 12px}.rk button.on{background:var(--p2);color:var(--ink)}.rk .b{height:14px;border-radius:3px;display:block;transition:width .4s}.rk b{text-align:right;font-size:19px}
+#str{width:100%;height:300px;cursor:pointer}#pocv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px}@media(max-width:800px){#pocv{grid-template-columns:minmax(0,1fr)}}#pocv[hidden]{display:none}
+.vb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:end;height:260px;text-align:center;font-size:14px}.vb div{display:flex;flex-direction:column;justify-content:flex-end;height:100%}.vb i{display:block;background:var(--g);border-radius:3px 3px 0 0}.vb span{min-height:46px;padding-top:6px}.vb b{font-size:20px}
+.qt{padding:11px 0;border-top:1px solid var(--line);display:block;width:100%;text-align:left;border-radius:0;border-width:1px 0 0;font-weight:400;line-height:1.4;background:none}
+</style>
+<section class="view" id="v-brief"><div class="pad"><h1 id="bh"></h1><p class="sub" id="bs"></p>
+<div id="simv"><div class="card" style="margin-bottom:16px"><h2>How the conversation changed, hour by hour</h2><canvas id="str" role="img" aria-label="Stream of reports by issue over 48 hours"></canvas></div>
+<div class="two"><div class="card"><h2>Issues ranked by separate first-hand reports</h2><div class="rk" id="rk"></div></div><div class="card" id="bd" aria-live="polite"></div></div></div>
+<div id="pocv" hidden></div></div></section>
+
+<style>
+#net,#flow{width:100%;height:max(450px,calc(100vh - 290px));background:var(--deep);border-radius:12px;touch-action:pan-y}#net{cursor:grab}.nw{position:relative}.nw .ov{position:absolute;left:16px;top:14px;right:16px;display:flex;justify-content:space-between;pointer-events:none;color:#B9B0E4;font-size:14px;gap:10px}.nw .ov *{pointer-events:auto}.nw .zz{position:absolute;right:14px;bottom:14px;display:flex;gap:6px}.nw .zz button{background:var(--deep);color:#fff;border-color:rgba(255,255,255,.35);min-width:44px}
+.lg{position:absolute;left:16px;bottom:16px;color:#D3CCF3;font-size:13px;display:flex;flex-wrap:wrap;gap:4px 14px;max-width:62%}.lg span{display:flex;align-items:center;gap:6px}
+.pf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:10px}.pf button{grid-column:1/-1}#pps button{font-size:14px;padding:0 11px;flex:1 1 45%}.pf label,.fld label{font-size:14px;color:var(--mute);display:grid;gap:4px}.pf select{width:100%}@media(max-width:700px){#net,#flow{height:460px}.lg{display:none}}
+.hop{list-style:none;padding:0;margin:12px 0 0}.hop li{padding:0 0 14px 22px;border-left:2px solid var(--gold);position:relative;font-size:15px;margin-left:6px}.hop li:last-child{border-color:transparent;padding-bottom:0}.hop li::before{content:"";position:absolute;left:-8px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--gold)}.hop small{display:block;margin-top:3px}
+.st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}.st b{display:block;font-size:28px;line-height:1.1}
+</style>
+<section class="view" id="v-map"><div class="pad"><h1 id="mh">Every report is tied to something</h1><div class="row" style="margin-bottom:14px" role="group" aria-label="Map view"><button data-m="net">Evidence network</button><button data-m="flow">Source to need</button><button class="lk" id="mall" style="margin-left:8px">Clear selection</button></div>
+<div class="two"><div class="nw"><canvas id="net" role="img" aria-label="Network of reports, sources, issues, flights and routes"></canvas><canvas id="flow" hidden role="img" aria-label="Each report as a thread from its source, through its main issue, to what the passenger needs"></canvas>
+<div class="ov"><span id="ni"></span></div><div class="lg" id="lg"><span><i class="dot" style="background:#D9A856;border-radius:2px;transform:rotate(45deg)"></i>Issue</span><span><i class="dot" style="background:#8FB8D6;border-radius:2px"></i>Source</span><span><i class="dot" style="background:#fff"></i>Flight, route or discussion</span><span><i class="dot" style="background:#F2907F"></i>Negative</span><span><i class="dot" style="background:#7FD1B0"></i>Positive</span><span><i class="dot" style="background:#AFA9CC"></i>Neutral or mixed</span></div>
+<div class="zz" id="zz"><button data-z="3d">Flatten</button><button data-z="-" aria-label="Zoom out">−</button><button data-z="+" aria-label="Zoom in">+</button></div></div>
+<div><div class="card" style="margin-bottom:14px;padding:14px 16px" id="pfc"><div class="pf"><label>How is<select id="pa"></select></label><label>connected to<select id="pb"></select></label><button class="pri" id="pgo">Find the connection</button></div><div class="row" id="pps"></div></div><div class="card" id="mp" aria-live="polite"></div></div></div><p class="s" style="margin-top:12px">Solid lines are recorded facts. Dotted lines come from a rule you can read. Neither proves a cause.</p></div></section>
+
+<style>
+#lines{width:100%;height:440px}#lines g{cursor:pointer}.hy{display:grid;gap:14px;margin-top:6px}.hy .bar{height:12px;background:var(--p2);border-radius:6px;overflow:hidden;margin:6px 0 4px}.hy .bar i{display:block;height:100%;transition:width .6s}.hy div>b{float:right}
+.act{background:var(--deep);color:#fff;border-radius:12px;padding:18px;margin-top:16px}.act .s{color:#C5BDEB}.act h2{font-size:21px}
+.scx{overflow-x:auto}.scx svg{min-width:680px}
+</style>
+<section class="view" id="v-refund"><div class="pad"><h1>Four passengers, four different refund paths</h1><p class="sub">The upper line is what the passenger reported. The lower line is what the records show. They split where the handoff broke. Records need the airline's approved access, so here they are samples.</p>
+<div class="row" style="margin-bottom:14px" id="acr"></div>
+<div class="two"><div class="card"><div class="scx"><svg id="lines" role="group" aria-label="Refund path comparison"></svg></div><div class="row" style="margin-top:8px"><button class="pri" id="chk"></button><button id="chkall">Check all four</button><button id="chkr">Start again</button></div></div>
+<div><div class="card"><h2>Which explanation holds up?</h2><p class="s">Each check moves the weight. No explanation is assumed.</p><div class="hy" id="hy"></div></div><div class="act" id="rc" aria-live="polite"></div></div></div></div></section>
+
+<style>
+#nx{width:100%;height:430px;background:var(--deep);border-radius:12px;cursor:pointer}.nxk{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}.nxk b{font-size:52px;line-height:1;letter-spacing:-.03em}
+.ctb{display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:10px;align-items:center;padding:7px 0;font-size:15px}.ctb small{display:block}.ctb span:last-child{position:relative;height:14px;border-left:2px solid var(--ink);margin-left:44px}.ctb i{position:absolute;top:0;height:14px;transition:.4s}
+#tst{width:100%;height:330px}.kp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;margin:14px 0}.kp input{grid-column:1/-1;width:100%;accent-color:var(--g);height:30px;margin:0}
+.wt{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:4px 12px;align-items:center;font-size:15px;padding:5px 0}.wt i{height:12px;border-radius:3px;display:block;background:var(--g);transition:width .6s}.wt.off{opacity:.38}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:4px 0 12px}.vs b{display:block;font-size:36px;line-height:1.1;letter-spacing:-.02em}
+</style>
+<section class="view" id="v-next"><div class="pad"><h1 id="nh"></h1><p class="sub">KINLU scores each flight on how likely it is to become a public problem, and shows why. The past flights, the upcoming flights and the results are invented. The model is real and trains in your browser.</p>
+<div class="row" style="margin-bottom:16px" role="group" aria-label="Data KINLU can use"><span class="s">KINLU can use</span><button data-set="0">Public posts only</button><button data-set="1">Add delay and message logs</button><button data-set="2">Add contact centre</button></div>
+<div class="two" style="margin-bottom:16px"><div><canvas id="nx" role="img" aria-label="Upcoming flights by departure time and risk of a flare-up"></canvas><div class="row" id="nl" style="margin-top:10px"></div></div><div class="card" id="nd"></div></div>
+<div class="two" id="prf"><div class="card"><h2>Would it have caught the real flare-ups?</h2><p class="s">Each square is one of 300 newer flights that KINLU never trained on, ordered from most to least worrying. The outline marks the flights your team has time for.</p><div class="kp"><label for="kk">Flights the team can act on</label><b id="ko"></b><input type="range" id="kk" min="10" max="80" step="5"></div><canvas id="tst" role="img" aria-label="Predicted order against what happened, for KINLU and for a longest-delay rule"></canvas><div class="row"><button class="pri" id="rv"></button></div></div>
+<div class="card"><div id="vsb" aria-live="polite"></div><h2>What the model learned to weigh</h2><div id="wts"></div><p class="s" style="margin-top:10px">Learned from 900 older flights. A signal that helps predict is not proof that it causes the problem.</p></div></div></div></section>
+
+<style>
+#cab{width:100%;height:470px}#crv{width:100%;height:230px}.ctl{display:grid;gap:15px}.ctl label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:15px}.ctl input[type=range]{grid-column:1/-1;width:100%;height:30px;accent-color:var(--g);margin:0}.ctl .ck{display:flex;gap:11px;align-items:center;min-height:44px;cursor:pointer}.ck input{width:22px;height:22px;accent-color:var(--g);flex:none;margin:0}
+.cmp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:16px 0;background:var(--deep);color:#fff;border-radius:12px}.cmp div{padding:16px 18px}.cmp div+div{border-left:1px solid rgba(255,255,255,.16)}.cmp small{color:#C5BDEB;display:block}.cmp b{font-size:34px;line-height:1.1;letter-spacing:-.02em}.cmp s{color:#E8A79B;font-size:20px;margin-right:8px;text-decoration-thickness:1px}@media(max-width:800px){.cmp{grid-template-columns:repeat(2,minmax(0,1fr))}.cmp div+div{border:0}}
+.kl{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;margin:4px 0 8px}.kl span{display:flex;gap:6px;align-items:center}
+</style>
+<section class="view" id="v-whatif"><div class="pad"><h1 id="wh"></h1><p class="sub">Two copies of the same delayed flight, with the same 240 passengers. Change your plan and watch who stays informed, who calls, and who posts. The behaviour rules are invented and would be fitted to the airline's own history in a pilot.</p>
+<p id="wf" style="margin:-8px 0 14px;font-weight:600"></p><div class="two"><div class="card"><div class="row" style="justify-content:space-between"><div class="kl" id="kl"></div><div class="row"><button id="wp">Replay</button><b id="wt" style="min-width:74px"></b></div></div><canvas id="cab" role="img" aria-label="Two aircraft seat maps, one for no plan and one for your plan. Each seat shows what that passenger is doing."></canvas></div>
+<div class="card"><h2>Your plan</h2><div class="ctl" id="ctl"></div><div class="row" style="margin-top:14px"><button data-p="best">Best practice</button><button data-p="late">Too late</button></div></div></div>
+<div class="cmp" id="cmp"></div>
+<div class="card"><h2>Public posts over time</h2><canvas id="crv" role="img" aria-label="Public posts over time for both flights"></canvas></div></div></section>
+
+<style>
+.cs{display:grid;gap:8px}.cs button{display:block;text-align:left;width:100%;padding:14px 16px;border-radius:12px}.cs button.on{background:var(--p2);color:var(--ink);border-color:var(--g)}.cs .hd{display:flex;justify-content:space-between;gap:10px;font-weight:600}@media(max-width:420px){.cs .hd{flex-wrap:wrap;gap:0 10px}.cs button{padding:12px}}.cs .late{color:var(--r)}
+.trk{position:relative;display:grid;grid-template-columns:repeat(5,1fr);margin-top:14px;font-size:13px;font-weight:400;color:var(--mute);text-align:center}.trk::before,.trk u{content:"";position:absolute;left:10%;top:9px;height:2px;background:var(--line);width:80%}.trk u{background:var(--g);transition:width .7s}.trk span{padding-top:23px;position:relative}.trk span::before{content:"";position:absolute;left:50%;top:5px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#fff;border:2px solid #AFA9CC}.trk .ok::before{background:var(--g);border-color:var(--g)}.trk svg{position:absolute;top:-3px;width:26px;height:26px;margin-left:-13px;transition:left .7s;z-index:1}
+.ft{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;padding:10px 0;border-top:1px solid var(--line);align-items:center}.ft small{display:block}.ft .ok{color:var(--g);font-weight:600}
+.dr{background:var(--p2);border-radius:10px;padding:15px;margin:10px 0;min-height:120px}.dr del{color:var(--mute);opacity:.75}
+.lang button{min-height:44px}
+</style>
+<section class="view" id="v-cases"><div class="pad"><h1>Only confirmed facts reach the passenger</h1><p class="sub">Every case starts from evidence. The draft writes itself from facts that a named team has confirmed, and a second person approves it. Publishing is simulated.</p>
+<div class="row" style="margin-bottom:16px" role="group" aria-label="Your role"><button data-role="rev">Reviewer</button><button data-role="app">Approver</button><span class="s" id="rn"></span></div>
+<div class="two"><div class="cs" id="cs"></div><div class="card" id="cd"></div></div></div></section>
+
+<style>
+.gr{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.gr th{font-weight:500;font-size:14px;color:var(--mute);text-align:center;padding:4px}.gr th:first-child{text-align:left}@media(max-width:560px){.gr{table-layout:fixed}.gr th{font-size:12px;padding:3px 0;overflow-wrap:anywhere}.gr th:first-child{width:74px}}.gr td{text-align:center;height:46px;border:3px solid var(--panel);border-radius:6px;font-weight:600}
+.pl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0}@media(max-width:760px){.pl{grid-template-columns:minmax(0,1fr)}}.fld select{width:100%}
+.lp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}@media(max-width:760px){.lp{grid-template-columns:repeat(2,minmax(0,1fr))}}.lp div{border-top:3px solid var(--gold);padding-top:10px;font-size:15px}
+.lp b{display:block}#log{list-style:none;margin:0;padding:0;max-height:330px;overflow:auto}#log li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+</style>
+<section class="view" id="v-proof"><div class="pad"><h1>Leave with one use case, one reviewer, one source</h1><p class="sub">Build the first pilot together, then judge it by measures agreed before it starts.</p>
+<div class="act" style="margin:0 0 16px"><h2>Your first pilot</h2><div class="pl" id="pl"></div><p id="ps" style="font-size:19px;line-height:1.45;max-width:70ch"></p><div class="row" style="margin-top:14px"><button class="gold" id="cp">Copy pilot summary</button><span class="s" id="cps" role="status"></span></div></div>
+<div class="card" style="margin-bottom:16px"><h2>How the pilot would be judged</h2><div class="lp" id="lp"></div></div>
+<div class="two"><div class="card"><h2>What the simulator collected, and where the gaps are</h2><p class="s" style="margin-bottom:12px">70 invented reports by source and time. A dash means none was captured, not that nobody spoke.</p><table class="gr" id="gr"></table></div>
+<div class="card"><h2>Audit trail</h2><p class="s" style="margin-bottom:8px">Everything done in this session, with the role that did it.</p><ul id="log"></ul></div></div></div></section>
+</main>
+
+<style>
+#drw{position:fixed;right:0;top:0;bottom:0;width:min(440px,100vw);background:var(--panel);border-left:1px solid var(--line);box-shadow:-14px 0 44px rgba(27,20,64,.22);z-index:40;display:flex;flex-direction:column}#drw[hidden]{display:none}
+#drw .hd{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}#drw .hd h2{margin:0;font-size:21px}#db{overflow:auto;padding:18px;flex:1}
+.quo{background:var(--p2);border-radius:10px;padding:18px;font-size:21px;line-height:1.35;margin:10px 0 14px}
+.kv{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px;font-size:15px;margin:14px 0}.kv span:nth-child(odd){color:var(--mute)}
+.me{background:var(--g);color:#fff;border-radius:12px;padding:10px 14px;margin:0 0 12px 40px;width:fit-content;margin-left:auto;max-width:85%}.ay{margin:0 0 20px;font-size:16px}.ay>b{display:block;font-size:14px;color:var(--gt)}.ay .qt{font-size:15px;min-height:44px;padding:8px 0}
+#af{display:flex;gap:8px;padding:12px 18px 16px;border-top:1px solid var(--line)}#af input{flex:1;font:16px 'Plus Jakarta Sans',Arial;border:1px solid #8F89B0;border-radius:8px;padding:0 12px;min-height:46px;color:var(--ink);background:#fff}@media(max-width:700px){#drw{top:auto;height:54vh;width:100vw;border-top:3px solid var(--gold)}.quo{font-size:18px}}
+</style>
+<aside id="drw" hidden aria-label="Details"><div class="hd"><h2 id="dh"></h2><button id="dx">Close</button></div><div id="db" aria-live="polite"></div><form id="af"><input id="aq" aria-label="Ask Ayla a question" placeholder="Ask in English or Roman Urdu" autocomplete="off"><button class="pri">Ask</button></form></aside>
+<script src="land.js"></script><script src="data.js"></script><script src="model.js"></script><script src="app.js"></script>
+</body></html>
