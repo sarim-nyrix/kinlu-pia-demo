@@ -32,19 +32,32 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
 .logo{font-weight:700;font-size:22px;letter-spacing:-.03em}.logo b{color:var(--gt)}.prod small{font-weight:500;font-size:13px}.prod{font-weight:600;border-left:1px solid var(--line);padding-left:14px;line-height:1.15;font-size:15px}
 nav{display:flex;gap:2px;overflow-x:auto;flex:1;scrollbar-width:none}nav a{flex:none;padding:10px 8px;border-radius:8px;color:var(--mute);text-decoration:none;font-weight:500;font-size:14px}nav a.on{background:var(--g);color:#fff}
 .syn{font-size:13px;font-weight:600;color:var(--gt);background:#ECE7FC;padding:5px 10px;border-radius:6px;white-space:nowrap}
-@media(max-width:1320px){header{flex-wrap:wrap;position:static}nav{order:5;flex-basis:100%}.syn{margin-left:auto}}@media(max-width:620px){.logo{display:none}.prod{border:0;padding:0;flex:1}.syn{order:6;margin:0}}
+@media(max-width:980px){header{flex-wrap:wrap;position:static}nav{order:5;flex-basis:100%}.syn{margin-left:auto}}@media(max-width:620px){.logo{display:none}.prod{border:0;padding:0;flex:1}.syn{order:6;margin:0}}
 #clk{background:#F1EEFB;color:var(--ink);border-bottom:1px solid var(--line);padding:7px max(16px,2vw);display:flex;gap:14px;align-items:center}#clk[hidden]{display:none}#clk button{background:#fff;color:var(--ink);min-width:84px}#clk b{white-space:nowrap;min-width:112px;font-variant-numeric:tabular-nums}
 #scr{position:relative;flex:1;height:44px}#scr canvas{position:absolute;inset:0;width:100%;height:100%}#scr input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}#scr:focus-within{outline:2px solid var(--gold);border-radius:6px}#ct{font-size:14px;white-space:nowrap}@media(max-width:700px){#ct{display:none}#clk{gap:9px}#clk b{min-width:0;font-size:14px}}
 </style>
-<header><div class="logo">nyrix<b>.</b></div><div class="prod">KINLU | AVIATION<br><small>Passenger intelligence</small></div><nav id="nav" aria-label="Screens"></nav><span class="syn">Sample data</span><button id="ask">Ask Ayla</button><button class="pri" id="start">Start demo</button></header>
-<style>#dbar{background:#DDD4FB;color:#1B1440;padding:10px max(16px,2vw);display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;position:sticky;top:62px;z-index:19}#dbar>div:first-child{flex:1 1 360px}#dbar b{font-size:18px;margin:0 10px 0 8px}#dbar small{color:#4B32B8}#dbar button{border-color:rgba(27,20,64,.35)}@media(max-width:1320px){#dbar{top:0}}@media(max-width:700px){#dbar b{display:block;margin:0}}</style>
+<style>
+.brand{display:contents}#tt,.ng,nav svg{display:none}
+@media(min-width:981px){:root{--sb:212px}body{padding-left:var(--sb)}header{height:62px}
+.brand{display:block;position:fixed;left:0;top:0;width:var(--sb);height:88px;padding:14px 20px 0;background:#fff;border-right:1px solid var(--line);z-index:2}.brand .prod{border:0;padding:0;margin-top:4px;font-size:14px}.brand .logo{line-height:1.1}
+nav{position:fixed;left:0;top:88px;bottom:0;width:var(--sb);background:#fff;border-right:1px solid var(--line);flex-direction:column;overflow:hidden auto;padding:0 12px 16px;gap:2px;z-index:1}
+nav a{display:flex;align-items:center;gap:11px;padding:0 10px;min-height:40px;font-size:15px}nav a:hover{background:#F4F1FD;color:var(--ink)}nav a.on{background:#E9E3FD;color:var(--gt);font-weight:600}
+nav svg{display:block;width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ng{display:block;flex:none;font-size:13px;font-weight:600;color:var(--mute);padding:14px 10px 4px}
+#tt{display:block;flex:1;font-weight:600;font-size:16px}#tt span{color:var(--mute);font-weight:500}
+}
+@media(min-width:981px) and (max-width:1240px){:root{--sb:88px}.brand{height:66px;padding:20px 0 0;text-align:center}.brand .prod{display:none}nav{top:66px;padding:0 6px 12px}nav a{flex-direction:column;justify-content:center;gap:3px;font-size:12px;padding:0 2px;min-height:52px}.ng{height:1px;padding:0;margin:7px 12px;background:var(--line);overflow:hidden;color:transparent}}
+@media(min-width:1241px) and (max-height:700px){nav a{min-height:36px}.ng{padding-top:8px}}
+</style>
+<header><div class="brand"><div class="logo">nyrix<b>.</b></div><div class="prod">KINLU | AVIATION<br><small>Passenger intelligence</small></div></div><div id="tt"></div><nav id="nav" aria-label="Screens"></nav><span class="syn">Sample data</span><button id="ask">Ask Ayla</button><button class="pri" id="start">Start demo</button></header>
+<style>#dbar{background:#DDD4FB;color:#1B1440;padding:10px max(16px,2vw);display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;position:sticky;top:62px;z-index:19}#dbar>div:first-child{flex:1 1 360px}#dbar b{font-size:18px;margin:0 10px 0 8px}#dbar small{color:#4B32B8}#dbar button{border-color:rgba(27,20,64,.35)}@media(max-width:980px){#dbar{top:0}}@media(max-width:700px){#dbar b{display:block;margin:0}}</style>
 <div id="dbar" hidden><div aria-live="polite"><small id="dn"></small><b id="dt"></b><span id="dd"></span></div><div class="row"><button id="de">End</button><button id="dbk">Back</button><button class="pri" id="dnx">Next</button></div></div>
 <div id="clk"><button id="play">Play</button><b id="cl"></b><div id="scr"><canvas></canvas><input type="range" id="tm" min="0" max="48" step="0.1" aria-label="Time across the 48 sample hours"></div><span id="ct"></span></div>
 <main>
 <style>
 #v-live{background:var(--bg);color:var(--ink);position:relative;overflow:hidden}#v-live .s,#v-live small{color:var(--mute)}
 #globe{width:100%;height:calc(100vh - 124px);min-height:660px;touch-action:pan-y;cursor:grab}
-.lt{position:absolute;left:max(16px,2vw);top:24px;width:min(370px,30vw)}.rt{position:absolute;right:max(16px,2vw);top:24px;width:min(340px,27vw)}
+.lt{position:absolute;left:max(16px,2vw);top:24px;width:min(300px,24vw)}.rt{position:absolute;right:max(16px,2vw);top:24px;width:min(300px,23vw)}
 .lt h1{color:var(--ink);margin-bottom:14px}#feed{display:grid;gap:0;margin-top:14px}#feed button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;padding:11px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.4;animation:in .45s}#feed button:focus-visible{outline:3px solid var(--gold)}#feed button:hover{color:var(--g)}#feed small{display:flex;gap:8px;align-items:center;font-size:13px}@keyframes in{from{opacity:0;transform:translateY(-10px)}}
 .al{background:#fff;border:1px solid var(--line);box-shadow:0 10px 30px rgba(75,50,184,.10);color:var(--ink);border-radius:12px;padding:16px;margin-bottom:12px;animation:in .5s}.al small{color:var(--r)!important;font-weight:600}.al h2{font-size:23px;letter-spacing:-.02em;margin:3px 0 6px}.al .row{margin-top:12px}
 .rl button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) 74px 24px;gap:10px;align-items:center;width:100%;padding:7px 0;font-size:14px}.rl button:hover{color:var(--g)}.rl button:focus-visible{outline:3px solid var(--gold)}.rl i{height:6px;border-radius:3px;display:block;background:var(--gold)}.rl b{text-align:right}
@@ -81,7 +94,7 @@ nav{display:flex;gap:2px;overflow-x:auto;flex:1;scrollbar-width:none}nav a{flex:
 <style>
 #lines{width:100%;height:440px}#lines g{cursor:pointer}.hy{display:grid;gap:14px;margin-top:6px}.hy .bar{height:12px;background:var(--p2);border-radius:6px;overflow:hidden;margin:6px 0 4px}.hy .bar i{display:block;height:100%;transition:width .6s}.hy div>b{float:right}
 .act{background:var(--deep);color:#fff;border-radius:12px;padding:18px;margin-top:16px}.act .s{color:#C5BDEB}.act h2{font-size:21px}
-.scx{overflow-x:auto}.scx svg{min-width:680px}
+.scx{overflow-x:auto}.scx svg{min-width:680px}@media(min-width:981px){.scx svg{min-width:570px}}@media(min-width:981px) and (max-width:1500px){#v-refund .two{grid-template-columns:minmax(0,2.3fr) minmax(0,1fr)}}
 </style>
 <section class="view" id="v-refund"><div class="pad"><h1>Four passengers, four different refund paths</h1><p class="sub">The upper line is what the passenger reported. The lower line is what the records show. They split where the handoff broke. Records need the airline's approved access, so here they are samples.</p>
 <div class="row" style="margin-bottom:14px" id="acr"></div>
@@ -89,7 +102,7 @@ nav{display:flex;gap:2px;overflow-x:auto;flex:1;scrollbar-width:none}nav a{flex:
 <div><div class="card"><h2>Which explanation holds up?</h2><p class="s">Each check moves the weight. No explanation is assumed.</p><div class="hy" id="hy"></div></div><div class="act" id="rc" aria-live="polite"></div></div></div></div></section>
 
 <style>
-#nx{width:100%;height:430px;background:var(--deep);border-radius:12px;cursor:pointer}.nxk{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}.nxk b{font-size:52px;line-height:1;letter-spacing:-.03em}
+#nx{width:100%;height:430px;background:var(--deep);border-radius:12px;cursor:pointer}.nxk{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}.nxk b{flex:none;font-size:52px;line-height:1;letter-spacing:-.03em}
 .ctb{display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:10px;align-items:center;padding:7px 0;font-size:15px}.ctb small{display:block}.ctb span:last-child{position:relative;height:14px;border-left:2px solid var(--ink);margin-left:44px}.ctb i{position:absolute;top:0;height:14px;transition:.4s}
 #tst{width:100%;height:330px}.kp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;margin:14px 0}.kp input{grid-column:1/-1;width:100%;accent-color:var(--g);height:30px;margin:0}
 .wt{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:4px 12px;align-items:center;font-size:15px;padding:5px 0}.wt i{height:12px;border-radius:3px;display:block;background:var(--g);transition:width .6s}.wt.off{opacity:.38}

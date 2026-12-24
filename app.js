@@ -19,8 +19,9 @@ const TL={'-':'#D9483B','~':'#9A94BC','0':'#9A94BC','+':'#2E9E77'};
 const recBtn=r=>`<button class="qt" data-rec="${r.id}">${esc(r.x)}<br><small>${SRC[r.s]}, ${hr(r.t)}</small></button>`;
 
 // ---------- routing ----------
-$('#nav').innerHTML=VIEWS.map(v=>`<a href="#${v[0]}">${v[1]}</a>`).join('');
-function show(v){if(!VIEWS.some(x=>x[0]==v))v='live';S.v=v;$$('.view').forEach(e=>e.classList.toggle('on',e.id=='v-'+v));$$('#nav a').forEach(a=>{const o=a.hash=='#'+v;a.classList.toggle('on',o);o?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(o)a.scrollIntoView({block:'nearest',inline:'nearest'})});$('#clk').hidden=!['live','brief','map'].includes(v);scrollTo(0,0);render()}
+const NI={live:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 2.6 3.8 5.600 3.800 9s-.8 6.400-3.800 9c-3-2.600-3.800-5.600-3.800-9S9 5.600 12 3z"/>',brief:'<path d="M6 3h9l4 4v14H6zM9.500 11h6M9.500 15h6"/>',map:'<circle cx="6" cy="6" r="2.500"/><circle cx="18" cy="8" r="2.500"/><circle cx="10" cy="18" r="2.500"/><path d="M8.500 6.400l7 1.200M7 8.400l2.200 7.200M16.500 10l-5 6"/>',refund:'<path d="M4 9h11a5 5 0 0 1 0 10H8M8 5L4 9l4 4"/>',next:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/>',bags:'<rect x="5" y="8" width="14" height="12" rx="2"/><path d="M9 8V4h6v4M9.500 12v4M14.500 12v4"/>',market:'<path d="M4 10v4h3l9 4V6L7 10zM19 10v4M8 14.500V19h2.500"/>',whatif:'<path d="M5 7h14M5 17h14"/><circle cx="9" cy="7" r="2.400"/><circle cx="15" cy="17" r="2.400"/>',cases:'<path d="M3 7h6l2 2h10v10H3zM9 14l2 2 4-4"/>',proof:'<path d="M6 21V4M6 5h11l-2.500 3.500L17 12H6"/>'},NG={live:'Monitor',next:'Forecast',cases:'Act'};
+$('#nav').innerHTML=VIEWS.map(v=>`${NG[v[0]]?`<span class="ng">${NG[v[0]]}</span>`:''}<a href="#${v[0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${NI[v[0]]}</svg>${v[1]}</a>`).join('');
+function show(v){if(!VIEWS.some(x=>x[0]==v))v='live';S.v=v;{let g='';for(const x of VIEWS){g=NG[x[0]]||g;if(x[0]==v){$('#tt').innerHTML=`<span>${g} /</span> ${x[1]}`;break}}}$$('.view').forEach(e=>e.classList.toggle('on',e.id=='v-'+v));$$('#nav a').forEach(a=>{const o=a.hash=='#'+v;a.classList.toggle('on',o);o?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(o)a.scrollIntoView({block:'nearest',inline:'nearest'})});$('#clk').hidden=!['live','brief','map'].includes(v);scrollTo(0,0);render()}
 const go=v=>{if(location.hash=='#'+v)show(v);else location.hash=v};
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 function render(){({live:drawLive,brief:drawBrief,map:drawMap,refund:drawRef,next:drawNext,bags:drawBags,market:drawMkt,whatif:drawWhat,cases:drawCases,proof:drawProof})[S.v]();drawClock()}
@@ -42,7 +43,7 @@ const slerp=(a,b,t)=>{const o=Math.acos(Math.min(1,a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
 Object.values(CITY).forEach(c=>c.v=vec(c[1],c[2]));
 Object.values(RTE).forEach(r=>{r.arc=[];for(let i=0;i<=48;i++)r.arc.push(slerp(CITY[r[0]].v,CITY[r[1]].v,i/48))});
 const planePath=new Path2D('M12 0 9 -2 3 -2 -3 -10 -6 -10 -3 -2 -8 -2 -11 -5 -13 -5 -11 0 -13 5 -11 5 -8 2 -3 2 -6 10 -3 10 3 2 9 2Z');
-function drawGlobe(ms){const c=$('#globe'),[x,w,h]=fit(c),nar=w<981;const R=nar?Math.min(w*.62,h*.6):Math.min(h*.6,w*.31),cx=w*(nar?.5:.505),cy=h*(nar?.56:.53);
+function drawGlobe(ms){const c=$('#globe'),[x,w,h]=fit(c),nar=innerWidth<981;const R=nar?Math.min(w*.62,h*.6):Math.min(h*.6,w*.31),cx=w*(nar?.5:.505),cy=h*(nar?.56:.53);
  const sl=Math.sin(G.lo*D),cl=Math.cos(G.lo*D),sa=Math.sin(G.la*D),ca=Math.cos(G.la*D);
  const P=v=>{const X=v[0]*cl-v[2]*sl,Z=v[0]*sl+v[2]*cl,Y=v[1]*ca-Z*sa,z=v[1]*sa+Z*ca;return[cx+X*R,cy-Y*R,z,X*X+Y*Y]};
  const vis=p=>p[2]>0||p[3]>1;
@@ -142,7 +143,7 @@ $('#dx').onclick=()=>{$('#drw').hidden=true;S.dr=''};addEventListener('keydown',
 
 // ---------- refund paths ----------
 const COL=['What happened','What they were told','Request','Handoff','Money'];
-function drawRef(){const a=ACC[S.acc],done=!!S.chk[a.id],s=$('#lines'),w=Math.max(680,s.parentNode.clientWidth),h=440,cx=i=>w*(.11+i*.195),y1=175,y2=done?i=>i<a.gap?205:330:null;$('#acr').innerHTML=ACC.map((q,i)=>`<button data-acc="${i}" class="${i==S.acc?'on':''}" aria-pressed="${i==S.acc}">${q.who}${S.chk[q.id]?', checked':''}</button>`).join('');
+function drawRef(){const a=ACC[S.acc],done=!!S.chk[a.id],s=$('#lines'),w=Math.max(innerWidth>980?570:680,s.parentNode.clientWidth),h=440,cx=i=>w*(.11+i*.195),y1=175,y2=done?i=>i<a.gap?205:330:null;$('#acr').innerHTML=ACC.map((q,i)=>`<button data-acc="${i}" class="${i==S.acc?'on':''}" aria-pressed="${i==S.acc}">${q.who}${S.chk[q.id]?', checked':''}</button>`).join('');
  const wrap=(t,x,y,f,b)=>{const W=t.split(' '),L=[''];W.forEach(q=>{(L[L.length-1]+' '+q).trim().length>15?L.push(q):L[L.length-1]=(L[L.length-1]+' '+q).trim()});return L.map((l,i)=>`<text x="${x}" y="${y+(b?-(L.length-1-i):i)*18}" text-anchor="middle" font-size="15" font-weight="500" fill="${f}">${esc(l)}</text>`).join('')};
  const curve=f=>{let d=`M${cx(0)} ${f(0)}`;for(let i=1;i<5;i++){const m=(cx(i-1)+cx(i))/2;d+=`C${m} ${f(i-1)} ${m} ${f(i)} ${cx(i)} ${f(i)}`}return d};
  s.setAttribute('viewBox',`0 0 ${w} ${h}`);s.innerHTML=COL.map((c,i)=>`<text x="${cx(i)}" y="24" text-anchor="middle" font-size="14" fill="#5A5674">${c}</text><line x1="${cx(i)}" x2="${cx(i)}" y1="40" y2="${h-20}" stroke="#15132B" stroke-opacity=".1"/>`).join('')+`<path d="${curve(()=>y1)}" fill="none" stroke="#D9A856" stroke-width="10" stroke-linecap="round"/><text x="8" y="66" font-size="15" font-weight="700" fill="#4B32B8">Passenger reported</text>`+
@@ -331,7 +332,7 @@ $('#start').onclick=()=>demo(0);$('#dnx').onclick=()=>demo(ds+1);$('#dbk').oncli
 
 // ---------- loop and start ----------
 let lt=0;function tick(ms){const dt=Math.min(60,ms-lt);lt=ms;if(!document.hidden){if(S.play&&['live','brief','map'].includes(S.v)&&!$('#clk').hidden){setT(S.t+dt/1000*.85);if(S.t>=48){S.play=false;drawClock()}}
- if(S.v=='live'){if(!G.drag){G.lo+=(47+(innerWidth>980&&innerWidth<1200?Math.sin(ms/2600)*6:Math.sin(ms/4000)*13)-G.lo)*(1-Math.exp(-dt/1000*.9))}drawGlobe(ms)}else if(S.v=='map'){if(S.m=='flow')drawFlow(ms);else{if(!M.drag&&!M.hov)M.ry+=.0011;drawNet(ms)}}
+ if(S.v=='live'){if(!G.drag){G.lo+=(47+(innerWidth>980&&innerWidth<1500?Math.sin(ms/2600)*6:Math.sin(ms/4000)*13)-G.lo)*(1-Math.exp(-dt/1000*.9))}drawGlobe(ms)}else if(S.v=='map'){if(S.m=='flow')drawFlow(ms);else{if(!M.drag&&!M.hov)M.ry+=.0011;drawNet(ms)}}
  else if(S.v=='bags'&&Y.play){Y.t=Math.min(10,Y.t+dt/1000*2.2);if(Y.t>=10)Y.play=false;drawHold()}else if(S.v=='whatif'&&W.play){W.t=Math.min(HZ,W.t+dt/1000*2.4);if(W.t>=HZ)W.play=false;drawCab();drawCrv()}}requestAnimationFrame(tick)}
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{render();place()},120)});
 window.claude?.hot?.snapshot?.(()=>({t:S.t,ok:S.ok,st:S.st,pl:S.pl,log:S.log,chk:S.chk,w:S.w,cs:S.cs,bud:K.bud}));
