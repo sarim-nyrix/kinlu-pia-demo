@@ -15,6 +15,7 @@ const log=(x,who)=>{S.log.unshift([hr(S.t),x,who||(S.role=='rev'?'Reviewer':'App
 const fit=c=>{const d=Math.min(devicePixelRatio||1,2),w=c.clientWidth,h=c.clientHeight;if(c.width!=Math.round(w*d)||c.height!=Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);return[x,w,h]};
 const F=(s,b)=>`${b||500} ${s}px 'Plus Jakarta Sans',Arial`;
 const TC={'-':'#F2907F','~':'#AFA9CC','0':'#AFA9CC','+':'#7FD1B0'};
+const TL={'-':'#D9483B','~':'#9A94BC','0':'#9A94BC','+':'#2E9E77'};
 const recBtn=r=>`<button class="qt" data-rec="${r.id}">${esc(r.x)}<br><small>${SRC[r.s]}, ${hr(r.t)}</small></button>`;
 
 // ---------- routing ----------
@@ -27,9 +28,9 @@ function render(){({live:drawLive,brief:drawBrief,map:drawMap,refund:drawRef,nex
 // ---------- clock ----------
 let seen=-1;
 function drawClock(){$('#cl').textContent=hr(S.t);$('#tm').value=S.t;$('#tm').setAttribute('aria-valuetext',hr(S.t));$('#play').textContent=S.play?'Pause':S.t>=48?'Replay':'Play';const n=now().length;$('#ct').textContent=n+' of '+REC.length+' reports';
- if($('#clk').hidden)return;const[x,w,h]=fit($('#scr canvas'));x.fillStyle='rgba(255,255,255,.16)';x.fillRect(0,h/2+10,w,2);
- for(let i=0;i<48;i++){const R=REC.filter(r=>r.t>=i&&r.t<i+1);R.forEach((r,j)=>{x.fillStyle=r.t<=S.t?TC[r.v]:'rgba(255,255,255,.22)';x.fillRect(i/48*w+1,h/2+7-j*8,Math.max(3,w/48-3),6)})}
- x.fillStyle='#D9A856';x.fillRect(S.t/48*(w-3),3,3,h-6)}
+ if($('#clk').hidden)return;const[x,w,h]=fit($('#scr canvas'));x.fillStyle='rgba(21,19,43,.12)';x.fillRect(0,h/2+10,w,2);
+ for(let i=0;i<48;i++){const R=REC.filter(r=>r.t>=i&&r.t<i+1);R.forEach((r,j)=>{x.fillStyle=r.t<=S.t?TL[r.v]:'#D3CCEE';x.fillRect(i/48*w+1,h/2+7-j*8,Math.max(3,w/48-3),6)})}
+ x.fillStyle='#6B4FD8';x.fillRect(S.t/48*(w-3),3,3,h-6)}
 function setT(t){S.t=Math.max(0,Math.min(48,t));const n=now().length;if(n!=seen){seen=n;if(['live','brief','map'].includes(S.v))render()}drawClock()}
 $('#tm').oninput=e=>{S.play=false;setT(+e.target.value)};
 $('#play').onclick=()=>{if(S.t>=48){S.t=0;seen=-1}S.play=!S.play;drawClock()};
@@ -45,20 +46,20 @@ function drawGlobe(ms){const c=$('#globe'),[x,w,h]=fit(c),nar=w<981;const R=nar?
  const sl=Math.sin(G.lo*D),cl=Math.cos(G.lo*D),sa=Math.sin(G.la*D),ca=Math.cos(G.la*D);
  const P=v=>{const X=v[0]*cl-v[2]*sl,Z=v[0]*sl+v[2]*cl,Y=v[1]*ca-Z*sa,z=v[1]*sa+Z*ca;return[cx+X*R,cy-Y*R,z,X*X+Y*Y]};
  const vis=p=>p[2]>0||p[3]>1;
- let g=x.createRadialGradient(cx,cy,R*.9,cx,cy,R*1.18);g.addColorStop(0,'rgba(150,128,255,.28)');g.addColorStop(1,'rgba(150,128,255,0)');x.fillStyle=g;x.beginPath();x.arc(cx,cy,R*1.18,0,7);x.fill();
- g=x.createRadialGradient(cx-R*.35,cy-R*.45,R*.1,cx,cy,R);g.addColorStop(0,'#4431A0');g.addColorStop(1,'#1D1550');x.fillStyle=g;x.beginPath();x.arc(cx,cy,R,0,7);x.fill();
- x.fillStyle='#A595EE';for(const v of LV){const p=P(v);if(p[2]>.05){x.globalAlpha=.2+p[2]*.55;x.fillRect(p[0]-1,p[1]-1,2.1,2.1)}}x.globalAlpha=1;
+ let g=x.createRadialGradient(cx,cy,R*.9,cx,cy,R*1.18);g.addColorStop(0,'rgba(107,79,216,.20)');g.addColorStop(1,'rgba(107,79,216,0)');x.fillStyle=g;x.beginPath();x.arc(cx,cy,R*1.18,0,7);x.fill();
+ g=x.createRadialGradient(cx-R*.35,cy-R*.45,R*.1,cx,cy,R);g.addColorStop(0,'#FFFFFF');g.addColorStop(1,'#DDD5F8');x.fillStyle=g;x.beginPath();x.arc(cx,cy,R,0,7);x.fill();
+ x.fillStyle='#8E7BDD';for(const v of LV){const p=P(v);if(p[2]>.05){x.globalAlpha=.2+p[2]*.55;x.fillRect(p[0]-1,p[1]-1,2.1,2.1)}}x.globalAlpha=1;
  const N=now(),line=(A,a,b)=>{x.beginPath();let o=0;for(let i=a;i<=b;i++){const p=P(A[i]);if(vis(p)){o?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]);o=1}else o=0}x.stroke()};
  for(const k in RTE){const r=RTE[k],q=N.filter(a=>a.r==k),bad=q.filter(neg).length,ask=ASK.includes(k);if(ask&&!q.length)continue;
-  x.lineWidth=ask?1.2+q.length*.45:1.3+Math.min(4,bad*.22);x.strokeStyle=ask?'#D9A856':bad>2?'#F2907F':'rgba(226,220,255,.55)';x.setLineDash(ask?[6,6]:[]);x.lineDashOffset=still?0:-ms/60;line(r.arc,0,48);x.setLineDash([]);
-  if(!ask)for(let j=0;j<2;j++){const held=k=='ib'&&S.t>30&&S.t<37,u=((ms/26000+j/2+k.charCodeAt(0)*.13)%1),t=held?.05:j?1-u:u,i=Math.min(47,t*48|0),f=t*48-i,A=r.arc[i],B=r.arc[i+1],p=P([0,1,2].map(n=>A[n]+(B[n]-A[n])*f)),q2=P(B);if(!vis(p))continue;x.save();x.translate(p[0],p[1]);x.rotate(Math.atan2(q2[1]-p[1],q2[0]-p[0])+(j&&!held?Math.PI:0));x.scale(.72,.72);x.fillStyle=held?'#F2907F':'#fff';x.fill(planePath);x.restore()}}
- G.pulse=G.pulse.filter(p=>ms-p.s<2600);for(const p of G.pulse){const q=P(CITY[p.c].v);if(q[2]<0)continue;const u=(ms-p.s)/2600;x.strokeStyle=TC[p.v];x.globalAlpha=1-u;x.lineWidth=2.5;for(const k of[0,.25]){x.beginPath();x.arc(q[0],q[1],6+Math.max(0,u-k)*70,0,7);x.stroke()}x.globalAlpha=1}
- x.font=F(14,600);x.textBaseline='middle';for(const k in CITY){const c=CITY[k],p=P(c.v);if(p[2]<.1||nar&&['RUH','DXB','LHR','FCO','LHE'].includes(k))continue;const a=ASK.some(r=>RTE[r][1]==k);if(a&&!N.some(r=>r.r&&RTE[r.r][1]==k))continue;x.fillStyle=a?'#D9A856':'#fff';x.beginPath();x.arc(p[0],p[1],4,0,7);x.fill();const d=c[3],tw=x.measureText(c[0]).width,tx=p[0]+(d=='r'?9:d=='l'?-9-tw:-tw/2),ty=p[1]+(d=='u'?-14:d=='d'?15:0);x.lineWidth=4;x.strokeStyle='rgba(27,20,64,.85)';x.strokeText(c[0],tx,ty);x.fillText(c[0],tx,ty)}}
+  x.lineWidth=ask?1.2+q.length*.45:1.3+Math.min(4,bad*.22);x.strokeStyle=ask?'#B7791F':bad>2?'#D9483B':'rgba(90,70,190,.55)';x.setLineDash(ask?[6,6]:[]);x.lineDashOffset=still?0:-ms/60;line(r.arc,0,48);x.setLineDash([]);
+  if(!ask)for(let j=0;j<2;j++){const held=k=='ib'&&S.t>30&&S.t<37,u=((ms/26000+j/2+k.charCodeAt(0)*.13)%1),t=held?.05:j?1-u:u,i=Math.min(47,t*48|0),f=t*48-i,A=r.arc[i],B=r.arc[i+1],p=P([0,1,2].map(n=>A[n]+(B[n]-A[n])*f)),q2=P(B);if(!vis(p))continue;x.save();x.translate(p[0],p[1]);x.rotate(Math.atan2(q2[1]-p[1],q2[0]-p[0])+(j&&!held?Math.PI:0));x.scale(.72,.72);x.fillStyle=held?'#D9483B':'#3B2A8C';x.fill(planePath);x.restore()}}
+ G.pulse=G.pulse.filter(p=>ms-p.s<2600);for(const p of G.pulse){const q=P(CITY[p.c].v);if(q[2]<0)continue;const u=(ms-p.s)/2600;x.strokeStyle=TL[p.v];x.globalAlpha=1-u;x.lineWidth=2.5;for(const k of[0,.25]){x.beginPath();x.arc(q[0],q[1],6+Math.max(0,u-k)*70,0,7);x.stroke()}x.globalAlpha=1}
+ x.font=F(14,600);x.textBaseline='middle';for(const k in CITY){const c=CITY[k],p=P(c.v);if(p[2]<.1||nar&&['RUH','DXB','LHR','FCO','LHE'].includes(k))continue;const a=ASK.some(r=>RTE[r][1]==k);if(a&&!N.some(r=>r.r&&RTE[r.r][1]==k))continue;x.fillStyle=a?'#94600F':'#15132B';x.beginPath();x.arc(p[0],p[1],4,0,7);x.fill();const d=c[3],tw=x.measureText(c[0]).width,tx=p[0]+(d=='r'?9:d=='l'?-9-tw:-tw/2),ty=p[1]+(d=='u'?-14:d=='d'?15:0);x.lineWidth=4;x.strokeStyle='rgba(250,249,255,.92)';x.strokeText(c[0],tx,ty);x.fillText(c[0],tx,ty)}}
 {const c=$('#globe');c.onpointerdown=e=>{G.drag=[e.clientX,e.clientY,G.lo,G.la];c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(!G.drag)return;G.lo=G.drag[2]-(e.clientX-G.drag[0])*.25;G.la=Math.max(-50,Math.min(70,G.drag[3]+(e.clientY-G.drag[1])*.2));if(still)drawGlobe(0)};c.onpointerup=c.onpointercancel=()=>G.drag=null}
 function drawLive(){const N=now(),l=N[N.length-1];if(l&&l.id!=G.l){G.l=l.id;if(l.r)G.pulse.push({c:RTE[l.r][ASK.includes(l.r)?1:0],v:l.v,s:performance.now()})}
- const key=l?l.id:'';if($('#feed').dataset.k!=key){$('#feed').dataset.k=key;$('#feed').innerHTML=N.slice(-5).reverse().map((r,i)=>`<button data-rec="${r.id}" ${i?'style="animation:none"':''}><small><i class="dot" style="background:${TC[r.v]}"></i>${SRC[r.s]}, ${hr(r.t)}</small>${esc(r.x)}</button>`).join('')}
+ const key=l?l.id:'';if($('#feed').dataset.k!=key){$('#feed').dataset.k=key;$('#feed').innerHTML=N.slice(-5).reverse().map((r,i)=>`<button data-rec="${r.id}" ${i?'style="animation:none"':''}><small><i class="dot" style="background:${TL[r.v]}"></i>${SRC[r.s]}, ${hr(r.t)}</small>${esc(r.x)}</button>`).join('')}
  const A=alerts();$('#alert').innerHTML=A.slice(0,1).map(a=>`<div class="al"><small>Alert raised ${hr(a.at)}</small><h2>${FLT[a.f].n}</h2><p>${a.n} separate negative reports, ${rn(FLT[a.f].r)}. The rule needs three in 24 hours.</p><div class="row"><button class="pri" data-node="${a.f}">See what connects them</button><button data-case="${a.f=='d308'?'c2':'c1'}">Open case</button></div></div>`).join('')||'<div class="al"><h2>No alert yet</h2><p>An alert needs three separate negative reports on one flight within 24 hours.</p></div>';
- const Q=Object.keys(RTE).map(k=>[k,N.filter(r=>r.r==k).length]).filter(a=>a[1]).sort((a,b)=>b[1]-a[1]).slice(0,6),mx=Q[0]?Q[0][1]:1;$('#rlist').innerHTML=Q.map(a=>`<button data-node="${a[0]}"><span>${rn(a[0])}</span><i style="width:${a[1]/mx*100}%;background:${ASK.includes(a[0])?'#D9A856':'#7FD1B0'}"></i><b>${a[1]}</b></button>`).join('');if(still)drawGlobe(0)}
+ const Q=Object.keys(RTE).map(k=>[k,N.filter(r=>r.r==k).length]).filter(a=>a[1]).sort((a,b)=>b[1]-a[1]).slice(0,6),mx=Q[0]?Q[0][1]:1;$('#rlist').innerHTML=Q.map(a=>`<button data-node="${a[0]}"><span>${rn(a[0])}</span><i style="width:${a[1]/mx*100}%;background:${ASK.includes(a[0])?'#C98A2B':'#6B4FD8'}"></i><b>${a[1]}</b></button>`).join('');if(still)drawGlobe(0)}
 
 // ---------- brief ----------
 let STR=[];
