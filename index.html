@@ -38,7 +38,8 @@ nav{display:flex;gap:2px;overflow-x:auto;flex:1;scrollbar-width:none}nav a{flex:
 </style>
 <style>
 .brand{display:contents}#tt,.ng,nav svg{display:none}
-@media(min-width:981px){:root{--sb:212px}body{padding-left:var(--sb)}header{height:62px}
+#mt{display:none}
+@media(min-width:981px){body{--sb:212px;padding-left:var(--sb)}body.mini{--sb:88px}#mt{display:grid;place-items:center;width:44px;padding:0;flex:none;margin-left:-6px}#mt svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}header{height:62px}
 .brand{display:block;position:fixed;left:0;top:0;width:var(--sb);height:88px;padding:14px 20px 0;background:#fff;border-right:1px solid var(--line);z-index:2}.brand .prod{border:0;padding:0;margin-top:4px;font-size:14px}.brand .logo{line-height:1.1}
 nav{position:fixed;left:0;top:88px;bottom:0;width:var(--sb);background:#fff;border-right:1px solid var(--line);flex-direction:column;overflow:hidden auto;padding:0 12px 16px;gap:2px;z-index:1}
 nav a{display:flex;align-items:center;gap:11px;padding:0 10px;min-height:40px;font-size:15px}nav a:hover{background:#F4F1FD;color:var(--ink)}nav a.on{background:#E9E3FD;color:var(--gt);font-weight:600}
@@ -46,10 +47,11 @@ nav svg{display:block;width:20px;height:20px;flex:none;fill:none;stroke:currentC
 .ng{display:block;flex:none;font-size:13px;font-weight:600;color:var(--mute);padding:14px 10px 4px}
 #tt{display:block;flex:1;font-weight:600;font-size:16px}#tt span{color:var(--mute);font-weight:500}
 }
-@media(min-width:981px) and (max-width:1240px){:root{--sb:88px}.brand{height:66px;padding:20px 0 0;text-align:center}.brand .prod{display:none}nav{top:66px;padding:0 6px 12px}nav a{flex-direction:column;justify-content:center;gap:3px;font-size:12px;padding:0 2px;min-height:52px}.ng{height:1px;padding:0;margin:7px 12px;background:var(--line);overflow:hidden;color:transparent}}
-@media(min-width:1241px) and (max-height:700px){nav a{min-height:36px}.ng{padding-top:8px}}
+@media(min-width:981px){.mini .brand{height:66px;padding:20px 0 0;text-align:center}.mini .brand .prod{display:none}.mini nav{top:66px;padding:0 6px 12px}.mini nav a{flex-direction:column;justify-content:center;gap:3px;font-size:12px;padding:0 2px;min-height:52px}.mini .ng{height:1px;padding:0;margin:7px 12px;background:var(--line);overflow:hidden;color:transparent}}
+@media(min-width:981px) and (max-width:1240px){body{padding-left:88px}body:not(.mini) header{padding-left:146px}body:not(.mini) nav{box-shadow:14px 0 30px rgba(27,20,64,.16)}}
+@media(min-width:981px) and (max-height:700px){body:not(.mini) nav a{min-height:36px}body:not(.mini) .ng{padding-top:8px}}
 </style>
-<header><div class="brand"><div class="logo">nyrix<b>.</b></div><div class="prod">KINLU | AVIATION<br><small>Passenger intelligence</small></div></div><div id="tt"></div><nav id="nav" aria-label="Screens"></nav><span class="syn">Sample data</span><button id="ask">Ask Ayla</button><button class="pri" id="start">Start demo</button></header>
+<header><div class="brand"><div class="logo">nyrix<b>.</b></div><div class="prod">KINLU | AVIATION<br><small>Passenger intelligence</small></div></div><button id="mt" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div id="tt"></div><nav id="nav" aria-label="Screens"></nav><span class="syn">Sample data</span><button id="ask">Ask Ayla</button><button class="pri" id="start">Start demo</button></header>
 <style>#dbar{background:#DDD4FB;color:#1B1440;padding:10px max(16px,2vw);display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;position:sticky;top:62px;z-index:19}#dbar>div:first-child{flex:1 1 360px}#dbar b{font-size:18px;margin:0 10px 0 8px}#dbar small{color:#4B32B8}#dbar button{border-color:rgba(27,20,64,.35)}@media(max-width:980px){#dbar{top:0}}@media(max-width:700px){#dbar b{display:block;margin:0}}</style>
 <div id="dbar" hidden><div aria-live="polite"><small id="dn"></small><b id="dt"></b><span id="dd"></span></div><div class="row"><button id="de">End</button><button id="dbk">Back</button><button class="pri" id="dnx">Next</button></div></div>
 <div id="clk"><button id="play">Play</button><b id="cl"></b><div id="scr"><canvas></canvas><input type="range" id="tm" min="0" max="48" step="0.1" aria-label="Time across the 48 sample hours"></div><span id="ct"></span></div>

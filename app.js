@@ -334,6 +334,11 @@ $('#start').onclick=()=>demo(0);$('#dnx').onclick=()=>demo(ds+1);$('#dbk').oncli
 let lt=0;function tick(ms){const dt=Math.min(60,ms-lt);lt=ms;if(!document.hidden){if(S.play&&['live','brief','map'].includes(S.v)&&!$('#clk').hidden){setT(S.t+dt/1000*.85);if(S.t>=48){S.play=false;drawClock()}}
  if(S.v=='live'){if(!G.drag){G.lo+=(47+(innerWidth>980&&innerWidth<1500?Math.sin(ms/2600)*6:Math.sin(ms/4000)*13)-G.lo)*(1-Math.exp(-dt/1000*.9))}drawGlobe(ms)}else if(S.v=='map'){if(S.m=='flow')drawFlow(ms);else{if(!M.drag&&!M.hov)M.ry+=.0011;drawNet(ms)}}
  else if(S.v=='bags'&&Y.play){Y.t=Math.min(10,Y.t+dt/1000*2.2);if(Y.t>=10)Y.play=false;drawHold()}else if(S.v=='whatif'&&W.play){W.t=Math.min(HZ,W.t+dt/1000*2.4);if(W.t>=HZ)W.play=false;drawCab();drawCrv()}}requestAnimationFrame(tick)}
+let mini=false,mo=false;try{mini=localStorage.getItem('kinlu-menu')=='1'}catch(e){}
+const small=()=>innerWidth<1241,menu=()=>{const m=small()?!mo:mini,b=$('#mt');document.body.classList.toggle('mini',m);b.setAttribute('aria-expanded',!m);b.title=m?'Expand menu':'Collapse menu';b.setAttribute('aria-label',b.title)};
+$('#mt').onclick=()=>{if(small())mo=!mo;else{mini=!mini;try{localStorage.setItem('kinlu-menu',mini?'1':'0')}catch(e){}}menu();render();place()};
+document.addEventListener('click',e=>{if(mo&&!e.target.closest('#mt,.ng,.brand')){mo=false;menu()}});addEventListener('keydown',e=>{if(e.key=='Escape'&&mo){mo=false;menu()}});
+addEventListener('resize',()=>{if(!small())mo=false;menu()});menu();
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{render();place()},120)});
 window.claude?.hot?.snapshot?.(()=>({t:S.t,ok:S.ok,st:S.st,pl:S.pl,log:S.log,chk:S.chk,w:S.w,cs:S.cs,bud:K.bud}));
 const boot=d=>{if(d){Object.assign(S,d);if(d.bud!=null)K.bud=d.bud}show(location.hash.slice(1)||'live');if(!still)requestAnimationFrame(tick)};
