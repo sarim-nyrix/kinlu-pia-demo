@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>KINLU | AVIATION simulator</title>
-<meta name="claude:search" content="KINLU | AVIATION, a concept simulator by Nyrix for airline communications teams. Passenger reports arrive on a rotating route globe, link into a 3D evidence network with a connection finder, and flow into refund dossiers, a trained forecast of which flights may flare up next, a passenger-by-passenger delay simulator, cases with approvals, and a pilot planner. White and violet, with a guided demo and an assistant, Ayla. Sample data.">
+<meta name="claude:search" content="KINLU | AVIATION, a concept simulator by Nyrix for airline communications teams. Passenger reports arrive on a rotating route globe, link into a 3D evidence network with a connection finder, and flow into refund dossiers, a trained forecast of which flights may flare up next, a baggage backlog forecast, a passenger-by-passenger delay simulator, cases with approvals, and a pilot planner. White and violet, with a guided demo and an assistant, Ayla. Sample data.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap">
 <style>
 :root{color-scheme:light;--bg:#F7F6FC;--panel:#fff;--p2:#EFECFB;--ink:#15132B;--mute:#5A5674;--line:rgba(21,19,43,.15);--g:#6B4FD8;--deep:#1B1440;--gold:#A78BFA;--gt:#4B32B8;--r:#8A3548}
@@ -102,6 +102,17 @@ nav{display:flex;gap:2px;overflow-x:auto;flex:1;scrollbar-width:none}nav a{flex:
 <div class="card"><div id="vsb" aria-live="polite"></div><h2>What the model learned to weigh</h2><div id="wts"></div><p class="s" style="margin-top:10px">Learned from 900 older flights. A signal that helps predict is not proof that it causes the problem.</p></div></div></div></section>
 
 <style>
+#bgc{width:100%;height:350px}.eq{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.eq div{background:var(--p2);border-radius:8px;padding:10px 11px}.eq b{display:block;font-size:26px;line-height:1.1;letter-spacing:-.02em}.eq .t{background:var(--r);color:#fff}.eq .t small{color:#F6DDE2}
+#bgt{width:100%;height:120px}@media(max-width:560px){.eq{grid-template-columns:repeat(2,minmax(0,1fr))}#bgt{height:150px}}
+</style>
+<section class="view" id="v-bags"><div class="pad"><h1 id="gh"></h1><p class="sub">Yesterday's bags take today's space, so today's bags wait too. KINLU forecasts the backlog a day ahead, while there is still time to add space or tell people before they travel. Lahore to Jeddah, invented numbers.</p>
+<div class="card" style="margin-bottom:16px"><div class="row" style="justify-content:space-between"><div class="kl" id="gk"></div><button id="gp">Replay</button></div><div class="scx"><canvas id="bgc" style="min-width:720px" role="img" aria-label="Ten days of flights. Each hold is filled with bags from that day and earlier days, with the bags left behind piled underneath."></canvas></div></div>
+<div class="two"><div class="card"><h2>Tomorrow, worked out</h2><div class="eq" id="gq"></div><p class="s" id="gn"></p><div class="row" style="margin-top:14px"><button class="pri" data-case="c6">Open the case</button><button data-node="bag">See baggage reports</button></div></div>
+<div class="card"><h2>What would clear it?</h2><div class="ctl"><label>Cargo held back for bags<b id="g0"></b><input type="range" id="g1" min="0" max="100" step="10"></label><label class="ck"><input type="checkbox" id="g2">Send one extra flight on the second day</label><label class="ck"><input type="checkbox" id="g3">Tell passengers the day before</label><label class="ck"><input type="checkbox" id="g4">Load today's bags first</label></div><p class="s" id="g5" style="margin-top:8px;min-height:42px"></p></div></div>
+<div class="cmp" id="gm"></div>
+<div class="card"><h2 id="gt"></h2><p class="s" style="margin-bottom:10px">Each square is one of 60 later days the forecast never learned from. Red days left more than 30 bags behind. An outline means a warning the day before.</p><canvas id="bgt" role="img" aria-label="Warnings against what happened, for KINLU and for a simple rule"></canvas><p class="s" style="margin-top:8px">These days follow tidy invented patterns, so expect real results to be lower.</p></div></div></section>
+
+<style>
 #cab{width:100%;height:470px}#crv{width:100%;height:230px}.ctl{display:grid;gap:15px}.ctl label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:15px}.ctl input[type=range]{grid-column:1/-1;width:100%;height:30px;accent-color:var(--g);margin:0}.ctl .ck{display:flex;gap:11px;align-items:center;min-height:44px;cursor:pointer}.ck input{width:22px;height:22px;accent-color:var(--g);flex:none;margin:0}
 .cmp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:16px 0;background:var(--deep);color:#fff;border-radius:12px}.cmp div{padding:16px 18px}.cmp div+div{border-left:1px solid rgba(255,255,255,.16)}.cmp small{color:#C5BDEB;display:block}.cmp b{font-size:34px;line-height:1.1;letter-spacing:-.02em}.cmp s{color:#E8A79B;font-size:20px;margin-right:8px;text-decoration-thickness:1px}@media(max-width:800px){.cmp{grid-template-columns:repeat(2,minmax(0,1fr))}.cmp div+div{border:0}}
 .kl{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;margin:4px 0 8px}.kl span{display:flex;gap:6px;align-items:center}
@@ -145,5 +156,5 @@ nav{display:flex;gap:2px;overflow-x:auto;flex:1;scrollbar-width:none}nav a{flex:
 #af{display:flex;gap:8px;padding:12px 18px 16px;border-top:1px solid var(--line)}#af input{flex:1;font:16px 'Plus Jakarta Sans',Arial;border:1px solid #8F89B0;border-radius:8px;padding:0 12px;min-height:46px;color:var(--ink);background:#fff}@media(max-width:700px){#drw{top:auto;height:54vh;width:100vw;border-top:3px solid var(--gold)}.quo{font-size:18px}}
 </style>
 <aside id="drw" hidden aria-label="Details"><div class="hd"><h2 id="dh"></h2><button id="dx">Close</button></div><div id="db" aria-live="polite"></div><form id="af"><input id="aq" aria-label="Ask Ayla a question" placeholder="Ask in English or Roman Urdu" autocomplete="off"><button class="pri">Ask</button></form></aside>
-<script src="land.js"></script><script src="data.js"></script><script src="model.js"></script><script src="app.js"></script>
+<script src="land.js"></script><script src="data.js"></script><script src="model.js"></script><script src="bags.js"></script><script src="app.js"></script>
 </body></html>
