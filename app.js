@@ -48,7 +48,7 @@ function drawGlobe(ms){const c=$('#globe'),[x,w,h]=fit(c),nar=w<981;const R=nar?
  const vis=p=>p[2]>0||p[3]>1;
  let g=x.createRadialGradient(cx,cy,R*.9,cx,cy,R*1.18);g.addColorStop(0,'rgba(107,79,216,.20)');g.addColorStop(1,'rgba(107,79,216,0)');x.fillStyle=g;x.beginPath();x.arc(cx,cy,R*1.18,0,7);x.fill();
  g=x.createRadialGradient(cx-R*.35,cy-R*.45,R*.1,cx,cy,R);g.addColorStop(0,'#FFFFFF');g.addColorStop(1,'#DDD5F8');x.fillStyle=g;x.beginPath();x.arc(cx,cy,R,0,7);x.fill();
- x.fillStyle='#8E7BDD';for(const v of LV){const p=P(v);if(p[2]>.05){x.globalAlpha=.2+p[2]*.55;x.fillRect(p[0]-1,p[1]-1,2.1,2.1)}}x.globalAlpha=1;
+ x.fillStyle='#7560D0';for(const v of LV){const p=P(v);if(p[2]>.05){x.globalAlpha=.2+p[2]*.55;x.fillRect(p[0]-1,p[1]-1,2.1,2.1)}}x.globalAlpha=1;
  const N=now(),line=(A,a,b)=>{x.beginPath();let o=0;for(let i=a;i<=b;i++){const p=P(A[i]);if(vis(p)){o?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]);o=1}else o=0}x.stroke()};
  for(const k in RTE){const r=RTE[k],q=N.filter(a=>a.r==k),bad=q.filter(neg).length,ask=ASK.includes(k);if(ask&&!q.length)continue;
   x.lineWidth=ask?1.2+q.length*.45:1.3+Math.min(4,bad*.22);x.strokeStyle=ask?'#B7791F':bad>2?'#D9483B':'rgba(90,70,190,.55)';x.setLineDash(ask?[6,6]:[]);x.lineDashOffset=still?0:-ms/60;line(r.arc,0,48);x.setLineDash([]);
@@ -331,7 +331,7 @@ $('#start').onclick=()=>demo(0);$('#dnx').onclick=()=>demo(ds+1);$('#dbk').oncli
 
 // ---------- loop and start ----------
 let lt=0;function tick(ms){const dt=Math.min(60,ms-lt);lt=ms;if(!document.hidden){if(S.play&&['live','brief','map'].includes(S.v)&&!$('#clk').hidden){setT(S.t+dt/1000*.85);if(S.t>=48){S.play=false;drawClock()}}
- if(S.v=='live'){if(!G.drag){G.lo+=(40+Math.sin(ms/9000)*7-G.lo)*.012}drawGlobe(ms)}else if(S.v=='map'){if(S.m=='flow')drawFlow(ms);else{if(!M.drag&&!M.hov)M.ry+=.0011;drawNet(ms)}}
+ if(S.v=='live'){if(!G.drag){G.lo+=(47+(innerWidth>980&&innerWidth<1200?Math.sin(ms/2600)*6:Math.sin(ms/4000)*13)-G.lo)*(1-Math.exp(-dt/1000*.9))}drawGlobe(ms)}else if(S.v=='map'){if(S.m=='flow')drawFlow(ms);else{if(!M.drag&&!M.hov)M.ry+=.0011;drawNet(ms)}}
  else if(S.v=='bags'&&Y.play){Y.t=Math.min(10,Y.t+dt/1000*2.2);if(Y.t>=10)Y.play=false;drawHold()}else if(S.v=='whatif'&&W.play){W.t=Math.min(HZ,W.t+dt/1000*2.4);if(W.t>=HZ)W.play=false;drawCab();drawCrv()}}requestAnimationFrame(tick)}
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{render();place()},120)});
 window.claude?.hot?.snapshot?.(()=>({t:S.t,ok:S.ok,st:S.st,pl:S.pl,log:S.log,chk:S.chk,w:S.w,cs:S.cs,bud:K.bud}));
