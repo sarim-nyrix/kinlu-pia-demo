@@ -6,7 +6,7 @@ const BAG=(()=>{let s=9241;const r=()=>(s=s*48271%2147483647)/2147483647,g=()=>(
  const fit=(X,y)=>{const n=X[0].length,A=Array.from({length:n},(_,i)=>[...Array.from({length:n},(_,j)=>X.reduce((t,x)=>t+x[i]*x[j],0)),X.reduce((t,x,k)=>t+x[i]*y[k],0)]);for(let i=0;i<n;i++){let p=i;for(let k=i+1;k<n;k++)if(Math.abs(A[k][i])>Math.abs(A[p][i]))p=k;[A[i],A[p]]=[A[p],A[i]];for(let k=0;k<n;k++)if(k!=i){const m=A[k][i]/A[i][i];for(let j=i;j<=n;j++)A[k][j]-=m*A[i][j]}}return A.map((q,i)=>q[n]/q[i])};
  const xb=f=>[1,f.bk,f.bk*f.um],xs=f=>[1,f.sm,f.cg],dot=(w,x)=>w.reduce((t,v,i)=>t+v*x[i],0),T=H.slice(0,180),V=H.slice(180),wb=fit(T.map(h=>xb(h.f)),T.map(h=>h.bags)),ws=fit(T.map(h=>xs(h.f)),T.map(h=>h.space));
  const pb=f=>dot(wb,xb(f)),ps=f=>dot(ws,xs(f)),sd=Math.sqrt(T.reduce((t,h)=>t+(h.bags-pb(h.f)-(h.space-ps(h.f)))**2,0)/180);
- const LIM=30,test=V.map(h=>({y:h.left>LIM,k:h.was+pb(h.f)-ps(h.f)>LIM,s:h.was>LIM}));
+ const LIM=30,test=V.map(h=>({y:h.left>LIM,k:h.was+pb(h.f)-ps(h.f)>LIM,s:h.was>LIM,left:Math.round(h.left),was:Math.round(h.was),fc:Math.max(0,Math.round(h.was+pb(h.f)-ps(h.f)))}));
  return{pb,ps,sd,test,LIM,cargo:-ws[2]}})();
 // six recorded days, then the four days ahead (bookings, Umrah share, cargo tonnes, smaller aircraft)
 const BDAY=[{bags:362,space:381},{bags:389,space:371},{bags:398,space:366},{bags:404,space:358},{bags:396,space:371},{bags:412,space:360}],BNEXT=[{bk:262,um:.86,cg:6.5,sm:0},{bk:258,um:.88,cg:7,sm:0},{bk:266,um:.84,cg:6,sm:0},{bk:255,um:.8,cg:6.5,sm:0}];
